@@ -17,6 +17,7 @@ Git integration: every push to `main` auto-deploys.
 index.html      home page (hero, game collection, features, CTA)
 get/index.html  /get smart link — iOS → App Store, Android → Google Play
 privacy.html    privacy policy (required by the App Store)
+terms.html      terms of service (linked from Google Play's trader declaration)
 support.html    support page (required by the App Store)
 styles.css      all styles
 assets/         app icon, favicon, store badges, and game icons
