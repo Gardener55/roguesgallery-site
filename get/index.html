@@ -31,7 +31,18 @@
   <script>
     // Smart store redirect: iOS → App Store, Android → Play Store.
     // Desktop / unknown devices fall through to the page below.
+    //
+    // Invite links (/get/?r=CODE, shared from the app's Settings → Invite
+    // Friends) do NOT redirect straight away: the page shows the code and copies
+    // "RG-CODE" to the clipboard when a store badge is tapped (browsers only
+    // allow a clipboard write from a tap), and the app reads it from there on
+    // first launch. Keep the code alphabet in step with utils/referralService.ts.
+    var INVITE_CODE = (function () {
+      var m = /[?&]r=([A-HJ-NP-Za-hj-np-z2-9]{6})(?:&|$)/.exec(location.search);
+      return m && /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(m[1].toUpperCase()) ? m[1].toUpperCase() : null;
+    })();
     (function () {
+      if (INVITE_CODE) return;
       var IOS = 'https://apps.apple.com/us/app/the-rogues-gallery/id6757679089';
       var ANDROID = 'https://play.google.com/store/apps/details?id=com.wick387.roguesgallery';
       var ua = navigator.userAgent || '';
@@ -77,5 +88,41 @@
     </div>
     <p class="hero-meta">Free · Plays offline · No account required</p>
   </main>
+  <script>
+    // Invite links: show the code, and copy it on the way to the store.
+    (function () {
+      if (!INVITE_CODE) return;
+      var wrap = document.querySelector('.get-wrap');
+      var tagline = wrap.querySelector('.tagline');
+      tagline.textContent = 'A friend invited you!';
+      var box = document.createElement('div');
+      box.className = 'invite-code';
+      box.innerHTML = '<span class="invite-code-label">Invite code</span><span class="invite-code-value"></span>';
+      box.querySelector('.invite-code-value').textContent = INVITE_CODE;
+      tagline.insertAdjacentElement('afterend', box);
+      var note = document.createElement('p');
+      note.className = 'hero-meta';
+      note.textContent = "Install the app, enter this code and play 10 games, and you'll both earn bonus coins. Tap your store below and we'll copy the code for you.";
+      box.insertAdjacentElement('afterend', note);
+
+      function copy() {
+        var text = 'RG-' + INVITE_CODE;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {});
+        }
+        return Promise.resolve();
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.store-link'), function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var href = a.href;
+          var go = function () { location.href = href; };
+          // Leave even if the copy never settles.
+          var timer = setTimeout(go, 800);
+          copy().then(function () { clearTimeout(timer); go(); });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

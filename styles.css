@@ -120,6 +120,28 @@ h1, h2, .brand, .footer-brand, .nav-cta {
 .subtitle { color: var(--muted); margin: 18px auto 0; max-width: 580px; font-size: 17px; }
 .hero-meta { color: var(--muted); margin-top: 20px; font-size: 14px; }
 
+/* Invite code on /get/?r=CODE (the app's Invite Friends link) */
+.invite-code {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 24px;
+  padding: 12px 28px;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+}
+.invite-code-label { color: var(--muted); font-size: 12px; letter-spacing: var(--track); text-transform: uppercase; }
+.invite-code-value {
+  font-family: var(--font-display);
+  color: var(--gold-2);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  margin-top: 4px;
+  user-select: all;
+}
+
 /* Official App Store badge */
 .store-link { display: inline-block; margin-top: 30px; transition: transform 0.2s var(--ease), filter 0.2s var(--ease); }
 .store-link img { display: block; height: 60px; width: auto; }
