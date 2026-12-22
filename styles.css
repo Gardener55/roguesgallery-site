@@ -319,6 +319,32 @@ a.brand { text-decoration: none; }
 .doc th { color: var(--gold-2); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .doc .example { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: var(--radius-card); padding: 14px 18px; margin: 14px 0; }
 .doc .example p + p, .doc .example ol { margin-top: 8px; }
+/* "Watch the video" on a rules page: the YouTube thumbnail, opening the video on YouTube */
+.doc a.video-link {
+  display: block; position: relative; margin: 22px 0 6px; overflow: hidden;
+  border: 1px solid var(--border-gold); border-radius: 14px; background: var(--panel);
+  color: var(--text); text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.video-link .video-thumb { display: block; position: relative; }
+.video-link img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.video-link .play {
+  position: absolute; left: 6%; bottom: 9%; width: 84px; height: 84px;
+  border-radius: 50%; background: rgba(5, 5, 5, 0.72); border: 2px solid var(--gold);
+  box-shadow: 0 0 30px var(--gold-glow); transition: transform 0.25s ease, background 0.25s ease;
+}
+.video-link .play::after {
+  content: ""; position: absolute; left: 33px; top: 24px;
+  border-style: solid; border-width: 18px 0 18px 28px; border-color: transparent transparent transparent var(--gold-2);
+}
+.video-link .video-caption {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 14px 18px; border-top: 1px solid var(--border); font-weight: 600;
+}
+.video-link .video-caption span { color: var(--muted); font-size: 14px; font-weight: 400; }
+.doc a.video-link:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 30px var(--gold-glow); }
+.video-link:hover .play { transform: scale(1.08); background: rgba(212, 175, 55, 0.22); }
+@media (max-width: 640px) { .video-link .play { transform: scale(0.62); transform-origin: left bottom; } }
 .rules-cta {
   text-align: center; margin: 48px 0 8px; padding: 30px 22px;
   border: 1px solid var(--border-gold); border-radius: 14px;
