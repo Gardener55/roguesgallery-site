@@ -406,6 +406,68 @@ a.brand { text-decoration: none; }
 .play-now .nav-cta { display: inline-block; font-size: 13px; padding: 11px 20px; }
 .play-now span { display: inline-block; margin-left: 10px; color: var(--muted); font-size: 14px; }
 
+/* ------------------------------------------- THE HOMEPAGE ON A PHONE (≤640px)
+   In one column the homepage ran to about fourteen phone screens, and three
+   sections were three quarters of that. Here they are packed tighter: game
+   tiles two across, six of the twelve features as short rows, the screenshots
+   in one row that swipes sideways. Everything is scoped to <body class="home">,
+   so wider screens and the other pages are untouched.
+   See WEBSITE_THEME.md ("The homepage on a phone"). */
+@media (max-width: 640px) {
+  .home .section, .home .cta-band { padding-top: 56px; padding-bottom: 56px; }
+  .home #screens { padding-bottom: 28px; }   /* the row below already ends in its own space */
+
+  /* Store badges: small enough to sit side by side (at 60px tall they stack). */
+  .home .store-links { gap: 6px 10px; }
+  .home .store-link img { height: 44px; }
+  .home .store-link.play img { height: 65px; margin: -11px; }
+
+  /* Game tiles, two across: icon, name, tagline, link. The one-line description
+     is left to the rules page the tile opens. */
+  .home .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+  .home .game-card { flex-direction: column; gap: 10px; padding: 14px 12px 12px; }
+  .home .game-card::after { display: none; }      /* the cursor glow: nothing to follow on a phone */
+  .home .game-card > div { position: static; }    /* so the tag can sit in the tile's corner */
+  .home .game-icon { width: 44px; height: 44px; border-radius: 10px; }
+  .home .game-icon.emoji { font-size: 24px; }
+  .home .game-card h3 { display: block; font-size: 16px; line-height: 1.25; }
+  .home .game-card .tag { position: absolute; top: 14px; right: 10px; font-size: 10px; padding: 2px 7px; }
+  .home .game-card .game-sub { margin: 2px 0 0; }
+  .home .game-card p:last-of-type { display: none; }
+  .home .game-card .rules-link { margin-top: 8px; }
+
+  /* Features: short rows, the icon beside the words. The six marked
+     .feature-extra are left out: they repeat what the hero and the game list
+     have already said by this point on a phone. */
+  .home .feature-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
+  .home .feature { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 2px 12px; padding: 14px 16px; }
+  .home .feature .fi { grid-row: 1 / span 2; font-size: 24px; line-height: 1.25; }
+  .home .feature h3 { margin: 0; font-size: 16px; }
+  .home .feature p { grid-column: 2; }
+  .home .feature-extra { display: none; }
+
+  /* Screenshots: one row that swipes sideways and runs to both screen edges.
+     The next screenshot peeks in from the right, which is the hint to swipe. */
+  .home .shots {
+    flex-wrap: nowrap; justify-content: flex-start; gap: 14px;
+    margin: 16px -24px 0; padding: 12px 0 28px 24px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 24px;
+    scrollbar-width: none;
+  }
+  .home .shots::-webkit-scrollbar { display: none; }
+  .home .shots::after { content: ""; flex: 0 0 10px; }   /* the gap after the last one */
+  .home .shot { flex: 0 0 auto; scroll-snap-align: start; box-shadow: 0 8px 20px rgba(0,0,0,0.6); }
+  /* Always drawn: a screenshot waiting off to the right never counts as scrolled into view. */
+  .home .shots .reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 370px) {
+  /* The narrowest phones: a little more room for two tiles side by side. */
+  .home #games { padding-left: 16px; padding-right: 16px; }
+  .home .game-card { padding: 12px 10px 10px; }
+  .home .game-icon { width: 40px; height: 40px; }
+  .home .game-card .tag { top: 12px; right: 8px; font-size: 9px; padding: 2px 6px; }
+}
+
 /* ============================================ AMBIANCE & INTERACTION ======== */
 
 /* Film grain overlay — faint texture so the true-black canvas isn't flat */

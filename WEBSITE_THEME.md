@@ -124,6 +124,44 @@ without a reason — restraint is what keeps it looking professional.
 Deployed via **Cloudflare Pages** (Git-connected): every push to `main`
 auto-deploys.
 
+### The homepage on a phone (≤640px)
+
+In one column the homepage ran to about fourteen phone screens (9,400 px at
+390 px wide). It is now about half that. The rules are one block at the end of
+the layout section of `styles.css`, all scoped to `<body class="home">`, so
+wider screens and every other page are untouched:
+
+- **Game tiles two across.** Icon, name, tagline and the "How to play" link; the
+  Roguelike / Classic tag sits in the tile's corner. The one-line description is
+  hidden: the rules page the tile opens has it.
+- **Six features, as short rows** (icon beside the words). The six tiles marked
+  `feature-extra` in `index.html` are hidden on a phone because the hero and the
+  game list have already said them (twelve games, risk and reward, achievements,
+  soundtrack, offline, free). To change which six a phone shows, move that class.
+- **Screenshots in one row that swipes sideways.** The next one peeks in from the
+  right as the hint. They are always drawn there (no scroll-reveal), because a
+  screenshot waiting off to the right never counts as scrolled into view.
+- **Store badges 44px tall**, so the two sit side by side instead of stacking.
+- Sections have 56px above and below instead of 84px.
+
+A new homepage section should be checked at 390 px wide and given a phone rule
+in that block if it stacks into a long column.
+
+### Small copies of the pictures (`.webp`)
+
+The originals in `assets/` are app-store size: 1242×2688 screenshots at 4.7 MB
+each, game icons up to 1.2 MB, a 512px app icon. Pages show them at 220, 56–72
+and 128 px, so the homepage used to cost a phone about 18 MB. Every picture tag
+now loads a WebP copy sized for how it is shown (`shot1.webp`,
+`games/<slug>.webp`, `icon.webp`); the homepage is under 1 MB.
+
+- **Make the copies with `python scripts/web/buildSiteImages.py` in the app repo**
+  (`Scoundrel`), after replacing or adding an original; `--check` fails if a copy
+  is missing or older than its original. Commit the copy with the original.
+- A picture tag points at the `.webp`. The `.png` originals stay: they are the
+  source, and `icon.png` is what search engines and link previews are given.
+- Pictures below the first screen carry `loading="lazy"`.
+
 ### Stamps on the two game pages (`?v=…`)
 
 The site tells browsers to keep scripts, styles and pictures for **four hours**
