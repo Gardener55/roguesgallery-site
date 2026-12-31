@@ -186,3 +186,41 @@ which no browser has kept.
 - A local test server that sends `no-store` hides this. To test what a returning
   visitor gets, serve with the live headers (`max-age=14400` on everything but
   pages) and reuse one browser profile across the old and new versions.
+
+### Yesterday's Daily Dungeon in the game (built 2026-12-30)
+
+The game deals the app's Daily Dungeon from **the day before**: the newest board
+whose leaderboard has closed. One attempt per board in a browser, the app's Hard
+rules, the app's seed and the app's scoring, so the score can be set against
+that day's real leaderboard. When the run ends the page shows the score, how it
+adds up, and the place it would have taken. The visitor gives no name and is
+never put on a board.
+
+Rules that must hold:
+
+- **Never today's board.** Anyone could practise it here and then take their one
+  scored attempt in the app. The game asks the site what time it is before it
+  deals (the `Date` header of a fresh `HEAD /robots.txt`), so a device clock set
+  a day ahead still gets yesterday's. If the site cannot be reached, nothing is
+  dealt. Keep `robots.txt` in place.
+- **It only reads.** Three counts off `dailyDungeon/<date>/entries` in the app's
+  Firestore, with no sign-in and no key: every run, the runs that scored higher,
+  the runs at or above. Nothing is written, and no player names are fetched.
+- **It depends on the app's side.** The counts work because `firestore.rules`
+  lets anyone read a day's entries, and because App Check is not enforced on
+  Firestore. Change either and the place line turns into "Couldn't reach that
+  day's leaderboard" (the score still shows). `scripts/verifyWebScoundrel.ts`
+  in the app repo fails if the rule or the project id changes.
+- The game page's FAQ says what is sent (the score and the date, to count
+  against). Keep that answer true if this changes.
+
+Ways in: the first line of the game's Menu (a gold dot sits on the Menu button
+until the board has been run), a button on an ordinary result panel, and any
+link to **`#daily`** on a page that holds the game (`index.html` and
+`play/scoundrel/index.html` each have one under the game). The game removes
+`#daily` from the address once it has opened the panel.
+
+The panels are styled under "DAILY DUNGEON" in `play/play.css` and reuse the
+game's own pieces (`.g-modal`, `.g-result`, `.g-figures`, `.g-row`). The source
+is `web/scoundrel/` in the app repo; the Daily Dungeon's own design notes are in
+`docs/TOURNAMENT_DESIGN.md` §15.5 there.

@@ -138,6 +138,9 @@ h1, h2, .brand, .footer-brand, .nav-cta {
 .hero-game .playbox { --play-gap: 120px; margin-top: 0; }
 .hero-game-note { margin-top: 12px; color: var(--muted); font-size: 13px; text-align: center; }
 .hero-game-note a { color: var(--gold-2); }
+/* The line under it that opens yesterday's Daily Dungeon in the game (#daily). */
+.hero-daily-note { margin-top: 4px; }
+.hero-daily-note a { font-weight: 700; }
 /* Without scripts there is no game to show. */
 html:not(.js) .hero-game { display: none; }
 @media (max-width: 940px) {

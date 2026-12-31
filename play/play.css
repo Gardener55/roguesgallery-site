@@ -25,7 +25,10 @@
 .play-page .rules-head .game-icon { width: 48px; height: 48px; border-radius: 12px; }
 .play-page .rules-head h1 { font-size: clamp(24px, 6vw, 32px); }
 .play-page .credit { text-align: center; }
-.play-page .playbox + .lede { margin-top: 28px; }
+/* Under the game: the line that opens yesterday's Daily Dungeon (#daily). */
+.play-page .play-daily { margin-top: 14px; font-size: 14.5px; text-align: center; }
+.play-page .play-daily a { font-weight: 700; }
+.play-page .play-daily + .lede { margin-top: 20px; }
 /* --play-gap is everything above the game on this page (nav, breadcrumb,
    heading), so the whole game is on screen when the page opens. */
 .play-page .playbox { --play-gap: 218px; }
@@ -84,6 +87,9 @@
   --g-no:        #e74c3c;  --g-no-line:    #c0392b;
   --g-retry:     #3498db;  --g-retry-line: #2980b9;
   --g-shadow:    rgba(0, 0, 0, 0.6);
+  --g-well:      rgba(0, 0, 0, 0.3);        /* score breakdown, Daily Dungeon rules */
+  --g-well-line: rgba(212, 175, 55, 0.25);
+  --g-muted:     #5e5e72;  /* a score line that only counts on a win, after a loss */
   --g-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   position: relative;
@@ -128,6 +134,7 @@ html:not(.js) .playbox > .play-loading { display: none; }
 /* ------------------------------------------------- MENU BUTTON, EASY / HARD */
 .playbox .g-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 0; }
 .playbox .g-menu {
+  position: relative;
   padding: 10px 18px;
   background: var(--g-chip);
   border: 2px solid var(--g-gold);
@@ -300,6 +307,66 @@ html:not(.js) .playbox > .play-loading { display: none; }
 .playbox .g-app p { margin: 0; color: var(--g-body); font-size: 13.5px; line-height: 1.45; }
 .playbox .g-app a.g-app-btn { display: inline-block; margin-top: 10px; padding: 12px 24px; background: linear-gradient(180deg, var(--g-gold-2), var(--g-gold), var(--g-gold-3)); border-radius: 12px; color: var(--g-ink); font-size: 16px; font-weight: 700; text-decoration: none; }
 
+/* ------------------------------------------------------------ DAILY DUNGEON */
+/* Yesterday's Daily Dungeon from the app. Its panels use the same pieces as
+   the rest (.g-modal, .g-result, .g-figures, .g-row); these are the extras. */
+
+/* A gold dot on Menu while the dungeon on offer has not been run. */
+.playbox .g-menu.has-dot::after { content: ""; position: absolute; top: -5px; right: -5px; width: 9px; height: 9px; border: 2px solid var(--g-ink); border-radius: 50%; background: var(--g-gold-2); box-shadow: 0 0 8px var(--g-glow); }
+.playbox .g-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* In a run, the dungeon's date stands where the Easy/Hard switch was. It must
+   stay no wider than the switch: the short-screen layout fits HP / DECK / ROOMS
+   between it and the Menu button. */
+.playbox .g-daily-pill { display: flex; flex-direction: column; justify-content: center; padding: 4px 12px; background: var(--g-chip); border: 2px solid var(--g-gold); border-radius: 12px; color: var(--g-gold-2); font-size: 13px; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.playbox .g-daily-pill b { color: var(--g-label); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* The options menu: the Daily Dungeon line, and End Run while in one. */
+.playbox .g-options .g-options-daily { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--g-gold-2); }
+.playbox .g-options .g-options-daily span { padding: 3px 9px; background: var(--g-gold-wash); border: 1px solid var(--g-gold-line); border-radius: 999px; color: var(--g-gold); font-size: 12px; letter-spacing: 0; white-space: nowrap; }
+.playbox .g-options .g-options-danger { color: var(--g-worn); }
+
+/* The invitation. On a small screen its words scroll and the buttons stay put. */
+.playbox .g-daily { display: flex; flex-direction: column; overflow: hidden; }
+.playbox .g-daily-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.playbox .g-daily .g-row, .playbox .g-daily-foot, .playbox .g-daily-warn { flex: none; }
+.playbox .g-daily-kicker { margin: 0 0 4px; color: var(--g-label); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.playbox .g-daily .g-modal-title { margin-bottom: 10px; }
+.playbox .g-daily-text { margin: 0 0 12px; color: var(--g-body); font-size: 14px; line-height: 1.45; }
+.playbox .g-daily-rules { margin: 0 0 14px; padding: 8px 14px; list-style: none; background: var(--g-well); border: 1px solid var(--g-well-line); border-radius: 12px; text-align: left; }
+.playbox .g-daily-rules li { margin: 0; padding: 4px 0; color: var(--g-body); font-size: 13.5px; line-height: 1.4; }
+.playbox .g-daily-rules li::before, .playbox .g-daily-rules li::marker { content: none; }
+.playbox .g-daily-rules b { color: var(--g-gold); }
+.playbox .g-daily-warn { margin: 0 0 12px; color: var(--g-worn); font-size: 13px; line-height: 1.4; }
+.playbox .g-daily-foot { margin: 10px 0 0; color: var(--g-label); font-size: 12px; }
+.playbox .g-rbtn-gold { background: linear-gradient(180deg, var(--g-gold-2), var(--g-gold), var(--g-gold-3)); border-color: var(--g-gold-3); color: var(--g-ink); }
+.playbox .g-rbtn[disabled] { opacity: 0.6; }
+
+/* The result: the app's Dungeon Score and Cards Cleared, where the score would
+   have placed, and the app's "how your score adds up" box. */
+.playbox .g-dailyresult .g-result-sub { margin-bottom: 12px; color: var(--g-label); font-size: 14px; font-style: normal; }
+.playbox .g-dailyresult .g-figures { padding: 10px 12px; }
+.playbox .g-dailyresult .g-figures b { margin-bottom: 3px; font-size: 11px; white-space: nowrap; }
+.playbox .g-dailyresult .g-figures > i { margin: 0 10px; }
+.playbox .g-dailyresult .g-figures span { font-size: 26px; line-height: 1.1; }
+.playbox .g-standing { margin: 10px 0; min-height: 2.8em; color: var(--g-soft); font-size: 14px; line-height: 1.4; }
+.playbox .g-standing b { color: var(--g-gold-2); }
+.playbox .g-standing.is-off { color: var(--g-label); }
+.playbox .g-linkbtn { padding: 0; background: none; border: 0; color: var(--g-gold-2); font-size: inherit; font-weight: 700; text-decoration: underline; }
+.playbox .g-sum { margin: 0 0 14px; padding: 9px 13px; background: var(--g-well); border: 1px solid var(--g-well-line); border-radius: 12px; text-align: left; }
+.playbox .g-sum-head { margin: 0 0 5px; color: var(--g-label); font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.playbox .g-sum-row { display: flex; align-items: baseline; gap: 8px; padding: 2.5px 0; }
+.playbox .g-sum-row b { color: var(--g-body); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.playbox .g-sum-row i { flex: 1; min-width: 0; overflow: hidden; color: var(--g-label); font-size: 12px; font-style: normal; text-overflow: ellipsis; white-space: nowrap; }
+.playbox .g-sum-row em { min-width: 40px; color: var(--g-text); font-size: 13.5px; font-style: normal; font-weight: 700; text-align: right; }
+.playbox .g-sum-row.is-dim b, .playbox .g-sum-row.is-dim i, .playbox .g-sum-row.is-dim em { color: var(--g-muted); }
+.playbox .g-sum-total { margin-top: 5px; padding-top: 7px; border-top: 1px solid var(--g-well-line); }
+.playbox .g-sum-total b { flex: 1; color: var(--g-text); font-size: 14.5px; font-weight: 700; }
+.playbox .g-sum-total em { color: var(--g-gold); font-size: 16px; }
+.playbox .g-dailyresult .g-app { margin-top: 14px; padding-top: 12px; }
+.playbox .g-dailyresult .g-app a.g-app-btn { padding: 10px 22px; }
+/* On an ordinary result, the way in to the Daily Dungeon. */
+.playbox .g-daily-try { display: block; width: 100%; margin-top: 10px; padding: 11px 12px; background: var(--g-gold-wash); border: 2px solid var(--g-gold); border-radius: 12px; color: var(--g-gold-2); font-size: 15px; font-weight: 700; }
+
 /* --------------------------------------------- SHORT SCREENS (PHONE BROWSERS) */
 /* A phone's browser is shorter than the app's full screen, so the frame around
    the cards tightens to leave them as much room as it can. */
@@ -329,6 +396,17 @@ html:not(.js) .playbox > .play-loading { display: none; }
   .playbox .g-defeat .g-figures span { font-size: 36px; }
   .playbox .g-rbtn { padding: 14px 8px; font-size: 16px; }
   .playbox .g-overlay-menu { padding-top: 52px; }
+  .playbox .g-daily-pill { padding: 3px 11px; font-size: 12.5px; }
+  .playbox .g-dailyresult .g-result-title { font-size: 24px; margin-bottom: 4px; }
+  .playbox .g-dailyresult .g-result-sub { margin-bottom: 10px; font-size: 13px; }
+  .playbox .g-dailyresult .g-figures span { font-size: 24px; }
+  .playbox .g-standing { margin: 8px 0; font-size: 13.5px; }
+  .playbox .g-sum { margin-bottom: 12px; padding: 7px 12px; }
+  .playbox .g-sum-row { padding: 1.5px 0; }
+  .playbox .g-dailyresult .g-figures { padding: 8px 10px; }
+  .playbox .g-dailyresult .g-app { margin-top: 12px; padding-top: 10px; }
+  .playbox .g-daily-text { font-size: 13.5px; }
+  .playbox .g-daily-rules li { padding: 3px 0; font-size: 13px; }
 }
 /* Short and wide enough: HP / DECK / ROOMS move up between the Menu button and
    the Easy/Hard switch, which gives a whole row back to the cards. */
@@ -348,6 +426,13 @@ html:not(.js) .playbox > .play-loading { display: none; }
 }
 @container playbox (max-width: 350px) {
   .playbox .g-title { display: none; }
+  .playbox .g-daily .g-modal-title { margin-bottom: 6px; font-size: 24px; }
+  .playbox .g-daily-text { margin-bottom: 10px; font-size: 13px; }
+  .playbox .g-daily-rules { margin-bottom: 12px; padding: 6px 12px; }
+  .playbox .g-dailyresult .g-figures b { white-space: normal; }
+  .playbox .g-sum-row { gap: 6px; }
+  .playbox .g-sum-row:not(.g-sum-total) b { font-size: 12.5px; }
+  .playbox .g-sum-row em { min-width: 30px; }
   .playbox .g-btn { font-size: 14px; }
   .playbox .g-result-title { font-size: 25px; }
 }

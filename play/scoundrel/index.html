@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js');</script>
   <title>Play Scoundrel Online Free: Solo Dungeon Card Game</title>
-  <meta name="description" content="Play Scoundrel in your browser: the solo dungeon-crawl card game. Free, no download and no account. Easy and Hard modes, on phone or desktop." />
+  <meta name="description" content="Play Scoundrel in your browser: the solo dungeon-crawl card game. Free, no download, no account. Easy and Hard modes, plus yesterday's Daily Dungeon." />
   <link rel="canonical" href="https://roguesgallery.app/play/scoundrel/" />
   <meta name="apple-itunes-app" content="app-id=6757679089" />
   <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -13,11 +13,11 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=eadaa88e07" />
-  <link rel="stylesheet" href="/play/play.css?v=2587c61b81" />
+  <link rel="stylesheet" href="/styles.css?v=594d382c29" />
+  <link rel="stylesheet" href="/play/play.css?v=6dc721e7b1" />
   <meta property="og:site_name" content="The Rogue's Gallery" />
   <meta property="og:title" content="Play Scoundrel Online Free: Solo Dungeon Card Game" />
-  <meta property="og:description" content="Play Scoundrel in your browser: the solo dungeon-crawl card game. Free, no download and no account. Easy and Hard modes." />
+  <meta property="og:description" content="Play Scoundrel in your browser: the solo dungeon-crawl card game. Free, no download and no account. Easy and Hard modes, plus yesterday's Daily Dungeon." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://roguesgallery.app/play/scoundrel/" />
   <meta property="og:image" content="https://roguesgallery.app/assets/share-banner.png" />
@@ -57,7 +57,7 @@
       "@type": ["VideoGame", "WebApplication"],
       "name": "Scoundrel",
       "url": "https://roguesgallery.app/play/scoundrel/",
-      "description": "Scoundrel, the solo dungeon-crawl card game, playable in the browser with Easy and Hard modes. Free, with no download and no account.",
+      "description": "Scoundrel, the solo dungeon-crawl card game, playable in the browser with Easy and Hard modes and yesterday's Daily Dungeon. Free, with no download and no account.",
       "image": "https://roguesgallery.app/assets/share-banner.png",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Any",
@@ -104,10 +104,18 @@
         },
         {
           "@type": "Question",
+          "name": "Can I play the Daily Dungeon here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can play yesterday's. Each day the app deals one dungeon, the same deck for every player, and each player gets one attempt. When a day's leaderboard closes, at midnight Eastern Time, that dungeon opens here: one attempt, scored the same way, and at the end you see where your score would have placed. Today's dungeon is only in the app."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Is my game saved?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your current run and your win and loss record are kept in this browser, on your device. Nothing is sent anywhere, and clearing your browser's site data resets them."
+            "text": "Your current run, your win and loss record and your Daily Dungeon scores are kept in this browser, on your device, and clearing your browser's site data resets them. The one thing the page sends is a Daily Dungeon score: when a run ends, it asks the app's leaderboard how many players scored higher. No name or account goes with it, and the score is not added to the leaderboard."
           }
         },
         {
@@ -156,6 +164,8 @@
       <noscript><p class="play-loading">This game needs JavaScript. You can still read <a href="/games/scoundrel/">how to play Scoundrel</a>.</p></noscript>
     </section>
 
+    <p class="play-daily"><a href="#daily">Play yesterday&rsquo;s Daily Dungeon</a>: the deck every player in the app was dealt, one attempt, and see where your score would have placed.</p>
+
     <p class="lede">Scoundrel is a solo dungeon crawl played with an ordinary deck of cards. You have 20 health. Black cards are monsters, diamonds are weapons, hearts are potions. Get through the dungeon alive.</p>
     <p class="credit">Game design: Zach Gage &amp; Kurt Bieg. Credited with gratitude; not affiliated with The Rogue&rsquo;s Gallery.</p>
 
@@ -167,6 +177,7 @@
       <li><strong>&#9829; Potions</strong> heal their value, up to 20 health. Only the first potion in a room heals.</li>
       <li><strong>Run</strong> before taking any card to send the room to the bottom of the dungeon. You can't run from two rooms in a row.</li>
       <li><strong>Easy:</strong> you escape once the dungeon can't fill another room. <strong>Hard:</strong> you must take every card.</li>
+      <li><strong>Daily Dungeon:</strong> yesterday's dungeon from the app, by Hard rules, one attempt. You score for cards cleared and monsters slain, plus health and speed if you escape. <a href="#daily">Play it</a> from the Menu button.</li>
     </ul>
     <p><a href="/games/scoundrel/">Read the full rules, a worked example and strategy tips &rarr;</a></p>
 
@@ -188,8 +199,10 @@
     <p>Yes. It runs in your browser with no download, no account and nothing to buy.</p>
     <h3>What is the difference between Easy and Hard?</h3>
     <p>In Easy you escape once the dungeon can no longer fill a room, which leaves the last two cards unplayed. In Hard you must take every one of the 44 cards.</p>
+    <h3>Can I play the Daily Dungeon here?</h3>
+    <p>You can play yesterday's. Each day the app deals one dungeon, the same deck for every player, and each player gets one attempt. When a day's leaderboard closes, at midnight Eastern Time, that dungeon opens here: one attempt, scored the same way, and at the end you see where your score would have placed. Today's dungeon is only in the app.</p>
     <h3>Is my game saved?</h3>
-    <p>Your current run and your win and loss record are kept in this browser, on your device. Nothing is sent anywhere, and clearing your browser's site data resets them.</p>
+    <p>Your current run, your win and loss record and your Daily Dungeon scores are kept in this browser, on your device, and clearing your browser's site data resets them. The one thing the page sends is a Daily Dungeon score: when a run ends, it asks the app's leaderboard how many players scored higher. No name or account goes with it, and the score is not added to the leaderboard.</p>
     <h3>Is this the same Scoundrel as in The Rogue's Gallery app?</h3>
     <p>Yes. It plays by the same rules on the same table, with the app's High Fantasy deck. The app adds the Daily Dungeon, Duels against other players, more decks, offline play and eleven more card games.</p>
     <h3>Who created Scoundrel?</h3>
@@ -219,7 +232,7 @@
     <p class="copyright">&copy; 2026 Underground Development. iPhone and iPad are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
   </footer>
 
-  <script src="/play/scoundrel/game.js?v=1575558d53" defer></script>
+  <script src="/play/scoundrel/game.js?v=2175b00ef0" defer></script>
   <script src="/script.js?v=a7374cdd4e" defer></script>
 </body>
 </html>
