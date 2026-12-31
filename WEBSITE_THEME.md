@@ -123,3 +123,28 @@ without a reason — restraint is what keeps it looking professional.
 
 Deployed via **Cloudflare Pages** (Git-connected): every push to `main`
 auto-deploys.
+
+### Stamps on the two game pages (`?v=…`)
+
+The site tells browsers to keep scripts, styles and pictures for **four hours**
+but to fetch each page every time. So a page published together with a changed
+script or stylesheet runs with the *old* ones in any browser that visited in the
+last four hours. On 2026-12-30 that showed returning visitors the new homepage
+with the previous game inside it.
+
+To stop it, `index.html` and `play/scoundrel/index.html` load `styles.css`,
+`script.js`, `play/play.css` and `play/scoundrel/game.js` with a stamp of each
+file's contents (`play.css?v=2587c61b81`). A changed file gets a new address,
+which no browser has kept.
+
+- **After editing any of those four files, run `node scripts/web/buildWebScoundrel.js`
+  in the app repo** (`Scoundrel`), then commit. It rewrites the stamps in both pages.
+  Never type a stamp by hand.
+- `node scripts/web/buildWebScoundrel.js --check` fails if a stamp is old.
+- The other pages load `styles.css` and `script.js` without a stamp, so a change
+  to those files can take up to four hours to reach a returning visitor there.
+  When a page there depends on new styles the same day, test it in a private
+  window, which keeps nothing.
+- A local test server that sends `no-store` hides this. To test what a returning
+  visitor gets, serve with the live headers (`max-age=14400` on everything but
+  pages) and reuse one browser profile across the old and new versions.
