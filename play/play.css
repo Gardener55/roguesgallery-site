@@ -1,183 +1,357 @@
 /* =============================================================================
-   /play/ — games you can play in the browser (first: /play/scoundrel/).
-   Loaded after /styles.css and built only from its tokens: no colors or fonts
-   are defined here. New design values go in styles.css (WEBSITE_THEME.md).
-   The game markup is drawn by /play/<game>/game.js into the .playbox section
-   (not ".play": that class is the Google Play store badge in styles.css).
+   /play/ — the game you can play in the browser (Scoundrel), on the homepage
+   and on /play/scoundrel/. Loaded after /styles.css.
+
+   THE GAME BOX IS A COPY OF THE APP'S SCOUNDREL SCREEN, so inside .playbox the
+   look is the app's, not the site's: the app's colours, its bold system type,
+   its rounded buttons, the High Fantasy deck on the dungeon table. Those
+   colours are defined once, as --g-* tokens at the top of .playbox, and used
+   nowhere else on the site. Everything outside the box still follows
+   styles.css and WEBSITE_THEME.md.
+
+   The markup inside the box is drawn by /play/scoundrel/game.js, which is
+   built from the app repo (web/scoundrel/main.ts). The pictures in
+   /play/scoundrel/art/ are copied from the app repo too. Do not edit either
+   by hand.
+
+   The box is ".playbox", never ".play": that class is the Google Play store
+   badge in styles.css. Every rule below starts with .playbox so that the
+   article styles of a .doc page cannot leak into the game.
    ============================================================================ */
 
-/* Page: the game sits near the top, so the rules-page padding is trimmed. */
+/* ------------------------------------------------ THE /play/scoundrel/ PAGE */
 .doc.play-page { padding-top: 22px; }
-.play-page .rules-head { margin: 16px 0 6px; }
-.play-page .rules-head .game-icon { width: 56px; height: 56px; border-radius: 12px; }
-.play-page .rules-head h1 { font-size: clamp(26px, 6vw, 34px); }
+.play-page .rules-head { margin: 14px 0 6px; }
+.play-page .rules-head .game-icon { width: 48px; height: 48px; border-radius: 12px; }
+.play-page .rules-head h1 { font-size: clamp(24px, 6vw, 32px); }
 .play-page .credit { text-align: center; }
-.play-page .playbox + .lede { margin-top: 26px; }
-
-/* ------------------------------------------------------------ THE GAME BOX */
-.playbox {
-  max-width: 620px;
-  margin: 16px auto 0;
-  padding: 14px;
-  min-height: 470px; /* holds the space before the script draws, so the page does not jump */
-  background: linear-gradient(180deg, var(--panel), var(--bg-2));
-  border: 1px solid var(--border-gold);
-  border-radius: 14px;
+.play-page .playbox + .lede { margin-top: 28px; }
+/* --play-gap is everything above the game on this page (nav, breadcrumb,
+   heading), so the whole game is on screen when the page opens. */
+.play-page .playbox { --play-gap: 218px; }
+@media (max-width: 640px) {
+  .play-top .nav { padding: 9px 14px; }
+  .play-top .nav-cta { padding: 8px 14px; }
+  .doc.play-page { padding: 10px 8px 72px; }
+  .doc.play-page > * { margin-left: 14px; margin-right: 14px; }
+  .doc.play-page > ul { margin-left: 36px; }
+  .doc.play-page > .playbox { --play-gap: 128px; margin: 8px auto 0; }
+  .play-page .crumbs { font-size: 12px; }
+  .doc.play-page > .rules-head { margin-top: 4px; margin-bottom: 0; gap: 10px; }
+  .play-page .rules-head .game-icon { width: 28px; height: 28px; border-radius: 7px; }
+  .play-page .rules-head .kicker { display: none; }
+  .doc.play-page .rules-head h1 { margin: 0; font-size: 19px; }
 }
-.playbox .play-loading { color: var(--muted); text-align: center; padding: 60px 0; }
+
+/* ----------------------------------------------------------- THE GAME BOX */
+.playbox {
+  /* The app's Scoundrel palette (components/GameScreen.tsx, ScoundrelMenu.tsx) */
+  --g-bg:        #1a1a2e;  /* panels */
+  --g-menu-bg:   #0f0f1e;  /* options menu */
+  --g-chip:      rgba(15, 15, 30, 0.9);   /* Menu button, Easy/Hard switch */
+  --g-veil:      rgba(26, 26, 46, 0.4);   /* wash over the table picture */
+  --g-scrim:     rgba(0, 0, 0, 0.85);     /* behind a panel */
+  --g-gold:      #d4af37;
+  --g-gold-2:    #f4d03f;
+  --g-gold-3:    #c19b2c;
+  --g-gold-line: rgba(212, 175, 55, 0.5);
+  --g-gold-tint: rgba(212, 175, 55, 0.2);
+  --g-gold-wash: rgba(212, 175, 55, 0.1);
+  --g-glow:      rgba(244, 208, 63, 0.9);
+  --g-label:     #8a8a9e;
+  --g-body:      #c0c0c0;
+  --g-soft:      #e0e0e0;
+  --g-text:      #ffffff;
+  --g-ink:       #1a1a2e;  /* text on gold */
+  --g-low:       #ff4444;  /* low HP, bare-handed button */
+  --g-hurt:      #ff5b5b;
+  --g-heal:      #2ecc71;
+  --g-weapon:    #1e90ff;
+  --g-worn:      #ff6b6b;  /* degraded weapon, Run button, defeat */
+  --g-worn-wash: rgba(255, 107, 107, 0.1);
+  --g-worn-line: rgba(255, 107, 107, 0.3);
+  --g-complete:  #32cd32;
+  --g-undo:      #ffa500;
+  --g-off:       #444444;
+  --g-off-text:  #999999;
+  --g-cancel:    #333333;
+  --g-cancel-text: #aaaaaa;
+  --g-damage:    #ffd700;
+  --g-defeat:    #8b0000;
+  --g-defeat-glow: rgba(255, 0, 0, 0.35);
+  --g-home:      #4a4a5e;  --g-home-line:  #6a6a7e;
+  --g-yes:       #2ecc71;  --g-yes-line:   #27ae60;
+  --g-no:        #e74c3c;  --g-no-line:    #c0392b;
+  --g-retry:     #3498db;  --g-retry-line: #2980b9;
+  --g-shadow:    rgba(0, 0, 0, 0.6);
+  --g-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 430px;
+  /* As tall as the screen allows, so the whole game is on screen at once.
+     --play-gap is whatever sits above the box on the page (set per page). */
+  height: 680px;
+  height: clamp(480px, calc(100vh - var(--play-gap, 20px)), 780px);
+  height: clamp(480px, calc(100svh - var(--play-gap, 20px)), 780px);
+  margin: 16px auto 0;
+  overflow: hidden;
+  border: 2px solid var(--border-gold);
+  border-radius: 22px;
+  background: var(--g-bg) url("/play/scoundrel/art/table.jpg") center / cover no-repeat;
+  box-shadow: 0 24px 70px var(--g-shadow);
+  font-family: var(--g-font);
+  line-height: 1.25;
+  color: var(--g-text);
+  text-align: center;
+  container: playbox / size;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  overflow-anchor: none; /* redrawing the game must never nudge the page */
+}
+/* The app lays a dark wash over the table picture. */
+.playbox::before { content: ""; position: absolute; inset: 0; background: var(--g-veil); pointer-events: none; }
+.playbox > * { position: relative; }
+.playbox button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.playbox button[disabled] { cursor: default; }
+.playbox :focus-visible { outline: 3px solid var(--g-gold-2); outline-offset: 2px; }
+
+.playbox .play-loading { margin: auto; padding: 0 24px; color: var(--g-body); font-size: 15px; }
+.playbox .play-loading a { color: var(--g-gold-2); }
 .playbox.is-ready .play-loading { display: none; }
 /* With scripts off, only the <noscript> message shows. */
 html:not(.js) .playbox > .play-loading { display: none; }
 
-.play-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-
-/* Easy / Hard */
-.seg { display: inline-flex; border: 1px solid var(--border-gold); border-radius: var(--radius-btn); overflow: hidden; }
-.seg-btn {
-  background: transparent; color: var(--muted); border: 0; cursor: pointer;
-  padding: 9px 20px; font-family: var(--font-body); font-size: 14px; font-weight: 600;
+/* ------------------------------------------------- MENU BUTTON, EASY / HARD */
+.playbox .g-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 0; }
+.playbox .g-menu {
+  padding: 10px 18px;
+  background: var(--g-chip);
+  border: 2px solid var(--g-gold);
+  border-radius: 12px;
+  color: var(--g-gold);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 4px 8px var(--g-gold-tint);
 }
-.seg-btn.is-on { background: var(--gold); color: var(--bg); }
-.seg-btn:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+.playbox .g-title { color: var(--g-gold); font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+.playbox .g-mode { display: flex; overflow: hidden; background: var(--g-chip); border: 2px solid var(--g-gold-line); border-radius: 12px; }
+.playbox .g-mode-btn { padding: 10px 12px; background: transparent; border: 0; color: var(--g-body); font-size: 14px; font-weight: 700; line-height: 1; }
+.playbox .g-mode-btn.is-on { background: var(--g-gold-tint); color: var(--g-gold-2); }
 
-/* Buttons */
-.btn {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  min-height: 50px; padding: 10px 12px; cursor: pointer;
-  font-family: var(--font-display); font-size: 15px; font-weight: 600;
-  text-transform: uppercase; letter-spacing: var(--track); line-height: 1.1;
-  border: 1px solid var(--border-gold); border-radius: var(--radius-btn);
-  background: transparent; color: var(--text);
-  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
-  -webkit-tap-highlight-color: transparent;
+/* ------------------------------------------------------- HP / DECK / ROOMS */
+.playbox .g-header { display: flex; justify-content: space-around; padding: 8px 10px 4px; }
+.playbox .g-stat b { display: block; color: var(--g-label); font-size: 11px; font-weight: 700; }
+.playbox .g-stat-v { display: block; color: var(--g-gold); font-size: 22px; font-weight: 700; }
+.playbox .g-stat-v.is-low { color: var(--g-low); }
+.playbox .g-stat-v.is-hurt { animation: gHurt 0.7s ease-out; }
+.playbox .g-stat-v.is-healed { animation: gHealed 0.7s ease-out; }
+@keyframes gHurt { 0%, 55% { color: var(--g-hurt); transform: scale(1.12); } }
+@keyframes gHealed { 0%, 55% { color: var(--g-heal); transform: scale(1.12); } }
+
+/* ----------------------------------------------------------------- WEAPON */
+.playbox .g-weapon { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 4px 8px; }
+.playbox .g-weapon b { color: var(--g-weapon); font-size: 10px; font-weight: 700; margin-bottom: 2px; }
+.playbox .g-weapon-info { color: var(--g-text); font-size: 13px; font-weight: 700; }
+.playbox .g-weapon-worn { color: var(--g-worn); font-size: 11px; margin-top: 2px; }
+.playbox .g-weapon i { color: var(--g-label); font-size: 12px; }
+
+/* ------------------------------------------------------------------- ROOM */
+/* The room takes whatever height is left, and the cards are sized to fit it:
+   two across, two down, as big as the space allows (as the app does). */
+.playbox .g-room { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 10px; container-type: size; }
+.playbox .g-cards { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 10px; width: min(100%, 300px); }
+@supports (width: 1cqh) {
+  /* Two cards and a gap across, two rows and a gap down (a card is 5:7), less
+     the room a taken card needs to lift. */
+  .playbox .g-cards { width: min(100cqw, calc((100cqh - 38px) / 1.4 + 10px)); }
 }
-.btn small { font-family: var(--font-body); font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0; opacity: 0.85; }
-.btn-gold { background: linear-gradient(180deg, var(--gold-2), var(--gold)); border-color: var(--gold); color: var(--bg); }
-.btn-danger { border-color: var(--danger); color: var(--danger); }
-.btn-small { min-height: 0; padding: 9px 14px; font-size: 12px; }
-.btn[disabled] { opacity: 0.35; cursor: not-allowed; }
+.playbox .gc {
+  position: relative;
+  flex: 0 0 calc((100% - 10px) / 2);
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  filter: drop-shadow(0 4px 6px var(--g-shadow));
+  transition: transform 0.18s ease-out;
+}
+.playbox .gc-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 @media (hover: hover) {
-  .btn:not([disabled]):hover { transform: translateY(-1px); border-color: var(--gold); }
-  .btn-quiet:not([disabled]):hover { background: var(--gold-glow); }
+  .playbox .gc:not([disabled]):hover { transform: translateY(-4px); }
 }
-
-/* "Start a new game?" */
-.confirm { margin-top: 10px; padding: 12px; text-align: center; background: var(--bg); border: 1px solid var(--border-gold); border-radius: var(--radius-card); }
-.playbox .confirm p { color: var(--text); }
-.confirm-btns { display: flex; gap: 8px; margin-top: 10px; }
-.confirm-btns .btn { flex: 1; }
-
-/* ------------------------------------------------------------------ STATS */
-.play-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
-.stat { min-width: 0; padding: 8px 9px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-card); }
-.stat b { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.stat-v { display: block; font-family: var(--font-display); font-size: 26px; font-weight: 600; line-height: 1.15; color: var(--text); }
-.stat-v i { font-style: normal; font-size: 14px; font-weight: 400; color: var(--muted); }
-.stat-v.is-held { color: var(--gold-2); }
-.stat-s { display: block; font-size: 11px; line-height: 1.25; color: var(--muted); }
-.bar { display: block; height: 4px; margin-top: 7px; border-radius: 2px; overflow: hidden; background: var(--border); }
-.bar span { display: block; height: 100%; background: var(--success); transition: width 0.3s var(--ease); }
-.stat.is-low .stat-v { color: var(--danger); }
-.stat.is-low .bar span { background: var(--danger); }
-.stat.is-hurt { animation: statHurt 0.5s var(--ease); }
-.stat.is-healed { animation: statHealed 0.5s var(--ease); }
-@keyframes statHurt { 0% { border-color: var(--danger); transform: translateX(-3px); } 40% { transform: translateX(3px); } 100% { transform: none; } }
-@keyframes statHealed { 0% { border-color: var(--success); } }
-
-/* ------------------------------------------------------------------ CARDS */
-.room { display: flex; justify-content: center; gap: 10px; margin: 4px 0 12px; }
-.room[data-count="0"] { display: none; }
-.pc {
-  position: relative; flex: 0 1 calc((100% - 30px) / 4); min-width: 0;
-  aspect-ratio: 5 / 7; padding: 0; overflow: hidden; cursor: pointer;
-  background: var(--card-face); color: var(--card-ink);
-  border: 2px solid transparent; border-radius: 10px;
-  font-family: var(--font-display);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
-  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
-  -webkit-tap-highlight-color: transparent;
+.playbox .gc:not([disabled]):active { transform: scale(0.97); }
+/* Dealt from above with a little spin. */
+.playbox .gc.is-new { animation: gDeal 0.36s ease-out both; }
+.playbox .gc.is-new:nth-child(2) { animation-delay: 0.06s; }
+.playbox .gc.is-new:nth-child(3) { animation-delay: 0.12s; }
+.playbox .gc.is-new:nth-child(4) { animation-delay: 0.18s; }
+@keyframes gDeal { from { opacity: 0; transform: translateY(-34px) rotate(-7deg) scale(0.92); } }
+/* A weapon or potion you took: lifted, with a slow gold glow. */
+.playbox .gc.is-selected { z-index: 1; transform: translateY(-10px) scale(1.05); animation: gGlow 2s ease-in-out infinite; }
+.playbox .gc.is-selected.is-fresh { animation: gLift 0.22s ease-out, gGlow 2s ease-in-out 0.22s infinite; }
+@keyframes gLift { from { transform: none; } }
+@keyframes gGlow {
+  0%, 100% { filter: drop-shadow(0 4px 6px var(--g-shadow)); }
+  50% { filter: drop-shadow(0 4px 6px var(--g-shadow)) drop-shadow(0 0 9px var(--g-glow)); }
 }
-.pc.is-red { color: var(--suit-red); }
-/* Rank alone at the top left, suit alone at the top right, both large. */
-.pc-rank { position: absolute; top: 5%; left: 9%; font-size: clamp(22px, 6.4vw, 38px); font-weight: 700; line-height: 1; }
-.pc-suit { position: absolute; top: 5%; right: 8%; font-size: clamp(20px, 5.8vw, 34px); line-height: 1; }
-.pc-pip { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); font-size: clamp(34px, 11vw, 66px); line-height: 1; }
-.pc-role {
-  position: absolute; left: 0; right: 0; bottom: 6%; text-align: center;
-  font-family: var(--font-body); font-size: clamp(9px, 2.5vw, 12px); font-weight: 700;
-  letter-spacing: 0.06em; text-transform: uppercase; color: var(--card-ink); opacity: 0.72;
-}
-.pc:focus-visible { outline: 3px solid var(--gold-2); outline-offset: 2px; }
-@media (hover: hover) {
-  .pc:not([disabled]):hover { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--gold-glow), 0 14px 30px rgba(0, 0, 0, 0.6); }
-}
-.pc.is-pending { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-glow), 0 14px 30px rgba(0, 0, 0, 0.6); }
-.pc[disabled] { cursor: default; }
-/* A taken card dims, but its stamp stays readable. */
-.pc.is-taken { background: color-mix(in srgb, var(--card-face) 42%, var(--bg)); box-shadow: none; }
-.pc.is-taken > :not(.pc-stamp) { opacity: 0.35; }
-.pc.is-stays { border-color: var(--gold); }
-.pc.is-fatal { border-color: var(--danger); }
-.pc-stamp {
-  position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) rotate(-10deg);
-  padding: 3px 7px; white-space: nowrap;
-  background: var(--bg); color: var(--gold-2); border: 1px solid var(--border-gold); border-radius: 4px;
-  font-family: var(--font-body); font-size: clamp(9px, 2.6vw, 12px); font-weight: 700;
-  letter-spacing: 0.06em; text-transform: uppercase;
-}
-.pc.is-fatal .pc-stamp { color: var(--danger); border-color: var(--danger); }
-.pc.is-new { animation: cardDeal 0.38s var(--ease) both; }
-.pc.is-new:nth-child(2) { animation-delay: 0.05s; }
-.pc.is-new:nth-child(3) { animation-delay: 0.1s; }
-.pc.is-new:nth-child(4) { animation-delay: 0.15s; }
-@keyframes cardDeal { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+/* A monster you killed: cut in two and left in the dark. */
+.playbox .gc-cut { position: absolute; inset: 0; display: block; }
+.playbox .gc-cut-a { clip-path: polygon(0 0, 100% 0, 100% 36%, 0 64%); transform: translate(-3%, -2%) rotate(-3deg); }
+.playbox .gc-cut-b { clip-path: polygon(0 64%, 100% 36%, 100% 100%, 0 100%); transform: translate(3%, 3%) rotate(3deg); }
+.playbox .gc.is-slain .gc-art { filter: grayscale(0.55) brightness(0.5); }
+.playbox .gc.is-slain.is-fresh .gc-cut-a { animation: gCutA 0.32s ease-out; }
+.playbox .gc.is-slain.is-fresh .gc-cut-b { animation: gCutB 0.32s ease-out; }
+.playbox .gc.is-slain.is-fresh .gc-art { animation: gDim 0.5s ease-out; }
+@keyframes gCutA { from { transform: none; } }
+@keyframes gCutB { from { transform: none; } }
+@keyframes gDim { from { filter: none; } }
+/* The monster that killed you. */
+.playbox .gc.is-fatal { filter: drop-shadow(0 0 10px var(--g-low)); }
 
-/* ------------------------------------------------- MESSAGE, FIGHT, ACTIONS */
-.play-msg { min-height: 104px; display: flex; flex-direction: column; justify-content: center; gap: 4px; text-align: center; padding: 0 4px; }
-.playbox .play-note { color: var(--gold-2); font-size: 15px; font-weight: 600; }
-.playbox .play-hint { color: var(--muted); font-size: 14px; line-height: 1.45; }
-.choice { min-height: 104px; padding: 10px; background: var(--bg); border: 1px solid var(--border-gold); border-radius: var(--radius-card); }
-.playbox .choice-title { text-align: center; font-weight: 700; margin-bottom: 8px; color: var(--text); }
-.choice-btns { display: flex; gap: 8px; }
-.choice-btns .btn { flex: 1; }
-.choice-btns .btn-quiet { flex: 0 0 auto; }
-.playbox .choice-why { margin-top: 8px; text-align: center; color: var(--muted); font-size: 13px; }
-.play-actions { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; margin-top: 12px; }
+/* ----------------------------------------------- "SELECTED", HELP, BUTTONS */
+.playbox .g-foot { padding: 4px 14px 0; }
+.playbox .g-selected { margin: 0; color: var(--g-label); font-size: 14px; }
+.playbox .g-note { margin: 2px 0 0; min-height: 2.7em; color: var(--g-body); font-size: 12px; line-height: 1.35; }
+.playbox .g-actions { display: flex; gap: 10px; padding: 8px 15px 15px; }
+.playbox .g-btn { flex: 1; padding: 15px 4px; border: 0; border-radius: 10px; color: var(--g-text); font-size: 16px; font-weight: 700; line-height: 1.1; }
+.playbox .g-complete { background: var(--g-complete); }
+.playbox .g-undo { background: var(--g-undo); }
+.playbox .g-run { background: var(--g-worn); }
+.playbox .g-btn[disabled] { background: var(--g-off); opacity: 0.5; }
 
-/* ----------------------------------------------------------------- RESULT */
-.result {
-  margin-top: 4px; padding: 20px 16px; text-align: center;
-  border: 1px solid var(--border-gold); border-radius: 14px;
-  background: radial-gradient(500px 200px at 50% 0%, var(--gold-glow), transparent 70%), var(--bg);
+/* ----------------------------------------------------------------- PANELS */
+.playbox .g-overlay { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 14px; background: var(--g-scrim); }
+.playbox .g-overlay.is-in { animation: gFade 0.2s ease-out; }
+.playbox .g-overlay.is-in > * { animation: gPop 0.22s ease-out; }
+@keyframes gFade { from { opacity: 0; } }
+@keyframes gPop { from { transform: scale(0.94); } }
+.playbox .g-modal { width: 100%; max-width: 360px; max-height: 100%; overflow-y: auto; padding: 22px; background: var(--g-bg); border: 2px solid var(--g-gold); border-radius: 15px; }
+.playbox .g-modal-title { margin: 0 0 12px; color: var(--g-gold); font-family: var(--g-font); font-size: 28px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+
+/* Combat */
+.playbox .g-combat-monster { margin: 0 0 4px; color: var(--g-text); font-size: 24px; font-weight: 700; }
+.playbox .g-combat-sub { margin: 0 0 18px; color: var(--g-label); font-size: 16px; }
+.playbox .g-combat-btns { display: flex; flex-direction: column; gap: 12px; }
+.playbox .g-cbtn { display: flex; flex-direction: column; align-items: center; padding: 14px; border: 0; border-radius: 10px; color: var(--g-text); }
+.playbox .g-cbtn b { font-size: 18px; font-weight: 700; }
+.playbox .g-cbtn span { margin-top: 3px; color: var(--g-soft); font-size: 14px; }
+.playbox .g-cbtn em { margin-top: 5px; color: var(--g-damage); font-size: 14px; font-style: normal; font-weight: 700; }
+.playbox .g-cbtn-weapon { background: var(--g-weapon); }
+.playbox .g-cbtn-bare { background: var(--g-low); }
+.playbox .g-cbtn-off { background: var(--g-off); }
+.playbox .g-cbtn-off b { color: var(--g-off-text); }
+.playbox .g-cancel { width: 100%; margin-top: 14px; padding: 12px; background: var(--g-cancel); border: 0; border-radius: 8px; color: var(--g-cancel-text); font-size: 16px; }
+
+/* Options menu, hanging from the Menu button */
+.playbox .g-overlay-menu { align-items: flex-start; justify-content: flex-start; padding: 60px 12px 12px; }
+.playbox .g-options { min-width: 200px; overflow: hidden; background: var(--g-menu-bg); border: 2px solid var(--g-gold); border-radius: 16px; box-shadow: 0 6px 14px var(--g-gold-tint); }
+.playbox .g-options > * { display: block; width: 100%; padding: 17px 20px; background: transparent; border: 0; border-bottom: 1px solid var(--g-gold-tint); color: var(--g-soft); font-family: inherit; font-size: 17px; font-weight: 600; letter-spacing: 0.5px; line-height: 1.2; text-align: left; text-decoration: none; }
+.playbox .g-options > :last-child { border-bottom: 0; }
+.playbox .g-options a.g-options-app { color: var(--g-gold-2); }
+
+/* How to Play, Stats */
+.playbox .g-how, .playbox .g-statsheet { display: flex; flex-direction: column; overflow: hidden; }
+.playbox .g-how-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; text-align: left; color: var(--g-body); font-size: 14px; line-height: 22px; -webkit-user-select: text; user-select: text; }
+.playbox .g-how-body p { margin: 0 0 14px; color: var(--g-body); }
+.playbox .g-how-body b { color: var(--g-gold); }
+.playbox .g-close { flex: none; margin-top: 16px; padding: 14px; background: var(--g-gold); border: 0; border-radius: 10px; color: var(--g-text); font-size: 16px; font-weight: 700; }
+.playbox .g-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 15px; }
+.playbox .g-table th, .playbox .g-table td { padding: 9px 6px; border-bottom: 1px solid var(--g-gold-tint); color: var(--g-text); font-weight: 700; letter-spacing: 0; text-align: center; text-transform: none; vertical-align: middle; }
+.playbox .g-table thead th { color: var(--g-gold); font-size: 15px; }
+.playbox .g-table tbody th { color: var(--g-label); font-size: 13px; font-weight: 600; text-align: left; }
+.playbox .g-statsheet-note { margin: 12px 0 0; color: var(--g-label); font-size: 12px; }
+
+/* Restart / switch difficulty */
+.playbox .g-confirm { padding: 26px; border: 3px solid var(--g-defeat); border-radius: 20px; box-shadow: 0 10px 20px var(--g-shadow); }
+.playbox .g-confirm-title { margin: 0 0 14px; color: var(--g-worn); font-family: var(--g-font); font-size: 26px; font-weight: 700; letter-spacing: 1px; text-transform: none; }
+.playbox .g-confirm-text { margin: 0 0 24px; color: var(--g-soft); font-size: 16px; line-height: 24px; }
+.playbox .g-row { display: flex; gap: 12px; }
+.playbox .g-rbtn { flex: 1; padding: 16px 8px; border: 2px solid; border-radius: 14px; color: var(--g-text); font-size: 17px; font-weight: 700; letter-spacing: 0.5px; line-height: 1.1; box-shadow: 0 4px 8px var(--g-shadow); }
+.playbox .g-rbtn-yes { background: var(--g-yes); border-color: var(--g-yes-line); }
+.playbox .g-rbtn-no { background: var(--g-no); border-color: var(--g-no-line); }
+.playbox .g-rbtn-home { background: var(--g-home); border-color: var(--g-home-line); }
+.playbox .g-rbtn-again { background: var(--g-yes); border-color: var(--g-yes-line); }
+.playbox .g-defeat .g-rbtn-again { background: var(--g-retry); border-color: var(--g-retry-line); }
+
+/* Victory / Defeat */
+.playbox .g-result { padding: 26px 22px 20px; border-width: 3px; border-radius: 24px; }
+.playbox .g-victory { box-shadow: 0 12px 30px var(--g-gold-line); }
+.playbox .g-defeat { border-color: var(--g-defeat); box-shadow: 0 12px 30px var(--g-defeat-glow); }
+.playbox .g-result-title { margin: 0 0 8px; color: var(--g-gold); font-family: var(--g-font); font-size: 32px; font-weight: 700; letter-spacing: 1px; text-transform: none; text-shadow: 0 2px 8px var(--g-gold-line); }
+.playbox .g-defeat .g-result-title { color: var(--g-worn); text-shadow: 0 2px 8px var(--g-worn-line); }
+.playbox .g-result-sub { margin: 0 0 18px; color: var(--g-body); font-size: 16px; font-style: italic; }
+.playbox .g-figures { display: flex; padding: 16px; background: var(--g-gold-wash); border: 1px solid var(--g-gold-line); border-radius: 16px; }
+.playbox .g-figures > div { flex: 1; }
+.playbox .g-figures > i { width: 2px; margin: 0 14px; background: var(--g-gold-line); }
+.playbox .g-figures b { display: block; margin-bottom: 6px; color: var(--g-label); font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.playbox .g-figures span { display: block; color: var(--g-gold); font-size: 32px; font-weight: 700; }
+.playbox .g-defeat .g-figures { background: var(--g-worn-wash); border-color: var(--g-worn-line); }
+.playbox .g-defeat .g-figures span { color: var(--g-worn); font-size: 42px; line-height: 1.1; }
+.playbox .g-result-mode { margin: 8px 0 16px; color: var(--g-label); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.playbox .g-share-note { margin: 10px 0 0; color: var(--g-label); font-size: 13px; }
+/* Where the app's panel would offer a revive, the web one offers the app. */
+.playbox .g-app { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--g-gold-tint); }
+.playbox .g-app p { margin: 0; color: var(--g-body); font-size: 13.5px; line-height: 1.45; }
+.playbox .g-app a.g-app-btn { display: inline-block; margin-top: 10px; padding: 12px 24px; background: linear-gradient(180deg, var(--g-gold-2), var(--g-gold), var(--g-gold-3)); border-radius: 12px; color: var(--g-ink); font-size: 16px; font-weight: 700; text-decoration: none; }
+
+/* --------------------------------------------- SHORT SCREENS (PHONE BROWSERS) */
+/* A phone's browser is shorter than the app's full screen, so the frame around
+   the cards tightens to leave them as much room as it can. */
+@container playbox (max-height: 700px) {
+  .playbox .g-top { padding: 8px 10px 0; }
+  .playbox .g-menu { padding: 8px 14px; font-size: 15px; }
+  .playbox .g-mode-btn { padding: 9px 10px; font-size: 13px; }
+  .playbox .g-header { padding: 5px 10px 1px; }
+  .playbox .g-stat b { font-size: 10px; }
+  .playbox .g-stat-v { font-size: 20px; }
+  .playbox .g-cards { width: min(100cqw, calc((100cqh - 26px) / 1.4 + 10px)); }
+  .playbox .gc.is-selected { transform: translateY(-6px) scale(1.04); }
+  .playbox .g-weapon { min-height: 44px; padding: 2px 8px; }
+  .playbox .g-weapon-info { font-size: 12px; }
+  .playbox .g-weapon-worn { font-size: 10.5px; margin-top: 1px; }
+  .playbox .g-foot { padding-top: 2px; }
+  .playbox .g-selected { font-size: 13px; }
+  .playbox .g-note { font-size: 11.5px; min-height: 2.6em; line-height: 1.3; }
+  .playbox .g-actions { gap: 8px; padding: 6px 12px 10px; }
+  .playbox .g-btn { padding: 12px 4px; font-size: 15px; }
+  .playbox .g-modal { padding: 18px; }
+  .playbox .g-result { padding: 20px 18px 16px; }
+  .playbox .g-result-title { font-size: 28px; }
+  .playbox .g-result-sub { margin-bottom: 14px; font-size: 15px; }
+  .playbox .g-figures { padding: 12px; }
+  .playbox .g-figures span { font-size: 28px; }
+  .playbox .g-defeat .g-figures span { font-size: 36px; }
+  .playbox .g-rbtn { padding: 14px 8px; font-size: 16px; }
+  .playbox .g-overlay-menu { padding-top: 52px; }
 }
-.result.is-loss { border-color: var(--danger); background: var(--bg); }
-.playbox .result h2 { margin: 0; font-size: 26px; color: var(--gold-2); }
-.playbox .result.is-loss h2 { color: var(--danger); }
-.playbox .result p { margin-top: 8px; color: var(--text); }
-.result-btns { display: flex; gap: 10px; margin-top: 16px; }
-.result-btns .btn { flex: 1; }
-.playbox .result .result-note { color: var(--muted); font-size: 13px; }
-.playbox .result .result-app { margin-top: 14px; color: var(--muted); font-size: 14px; }
-.playbox .play-record { text-align: center; color: var(--muted); font-size: 13px; }
-.doc .playbox p + p { margin-top: 0; }
-.doc .playbox .play-record, .doc .playbox .result p + p { margin-top: 12px; }
-
-/* Narrow screens: the weapon's note wraps to two lines, so every box keeps
-   room for two and the cards below never move when a weapon is picked up. */
-@media (max-width: 560px) {
-  .stat-s { min-height: 2.5em; }
+/* Short and wide enough: HP / DECK / ROOMS move up between the Menu button and
+   the Easy/Hard switch, which gives a whole row back to the cards. */
+@container playbox (max-height: 700px) and (min-width: 330px) {
+  .playbox .g-top { position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none; }
+  .playbox .g-top > * { pointer-events: auto; }
+  .playbox .g-title { display: none; }
+  .playbox .g-header { margin: 0 122px 0 104px; padding: 8px 0 3px; justify-content: space-between; }
+  .playbox .g-stat-v { font-size: 18px; }
 }
-
-@media (max-width: 420px) {
-  .playbox { padding: 10px; }
-  .room { gap: 7px; }
-  .pc { flex-basis: calc((100% - 21px) / 4); border-radius: 8px; }
-  .stat { padding: 7px 7px; }
-  .stat-v { font-size: 22px; }
-  .btn { font-size: 13px; letter-spacing: 0.08em; padding: 10px 8px; }
+@container playbox (max-height: 700px) and (min-width: 330px) and (max-width: 372px) {
+  .playbox .g-menu { padding: 8px 11px; }
+  .playbox .g-mode-btn { padding: 9px 8px; }
+  .playbox .g-header { margin: 0 110px 0 92px; }
+  .playbox .g-stat b { font-size: 9px; }
+  .playbox .g-stat-v { font-size: 17px; }
+}
+@container playbox (max-width: 350px) {
+  .playbox .g-title { display: none; }
+  .playbox .g-btn { font-size: 14px; }
+  .playbox .g-result-title { font-size: 25px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pc.is-new, .stat.is-hurt, .stat.is-healed { animation: none; }
-  .pc.is-pending { transform: none; }
+  .playbox *, .playbox *::before { animation: none !important; transition: none !important; }
 }

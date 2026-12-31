@@ -41,13 +41,6 @@
   --track: 0.12em;        /* heading tracking */
   --track-label: 0.26em;  /* kicker/label tracking */
 
-  /* Playing cards and game states — the browser games under /play/ (play/play.css) */
-  --card-face: #f6f1e3;  /* card paper */
-  --card-ink:  #17171a;  /* black suits and card text */
-  --suit-red:  #c0392b;  /* hearts and diamonds, on card paper */
-  --danger:    #e74c3c;  /* damage, defeat (the app's danger red) */
-  --success:   #2ecc71;  /* health (the app's success green) */
-
   /* Angular, hypercar-minimal geometry */
   --radius-card: 10px;
   --radius-btn: 2px;
@@ -126,6 +119,41 @@ h1, h2, .brand, .footer-brand, .nav-cta {
 }
 .subtitle { color: var(--muted); margin: 18px auto 0; max-width: 580px; font-size: 17px; }
 .hero-meta { color: var(--muted); margin-top: 20px; font-size: 14px; }
+
+/* Homepage hero with the playable game in it (.hero-play > .hero-split).
+   The game comes first in the page so a phone opens on it; on wide screens it
+   sits to the right of the pitch. The game box itself is /play/play.css. */
+.hero-split {
+  max-width: 1100px;
+  padding-top: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 430px);
+  gap: 48px;
+  align-items: center;
+}
+.hero-split .hero-pitch { order: -1; }
+.hero-split h1 { font-size: clamp(40px, 5vw, 64px); }
+/* --play-gap: what sits above and below the game box, so the box is exactly as
+   tall as the rest of the screen (nav above, a little air below). */
+.hero-game .playbox { --play-gap: 120px; margin-top: 0; }
+.hero-game-note { margin-top: 12px; color: var(--muted); font-size: 13px; text-align: center; }
+.hero-game-note a { color: var(--gold-2); }
+/* Without scripts there is no game to show. */
+html:not(.js) .hero-game { display: none; }
+@media (max-width: 940px) {
+  .hero-play { padding-bottom: 56px; }
+  .hero-play .nav { padding: 9px 14px; }
+  .hero-play .nav-cta { padding: 8px 14px; }
+  .hero-split { display: block; padding: 0 8px; }
+  .hero-split .hero-pitch { margin-top: 40px; padding: 0 16px; }
+  .hero-split .app-icon { width: 88px; height: 88px; border-radius: 20px; margin-bottom: 18px; }
+  .hero-game .playbox { --play-gap: 62px; }
+}
+@media (max-width: 370px) {
+  /* Keep the wordmark and the button on one line, so the game keeps its height. */
+  .hero-play .brand { font-size: 12px; letter-spacing: 0.16em; white-space: nowrap; }
+  .hero-play .nav-cta { font-size: 11px; padding: 8px 10px; white-space: nowrap; }
+}
 
 /* Invite code on /get/?r=CODE (the app's Invite Friends link) */
 .invite-code {
@@ -372,13 +400,11 @@ a.brand { text-decoration: none; }
 .section h2.group-title::after { margin: 12px 0 0; width: 48px; }
 .group-title + .games-grid { margin-top: 22px; }
 
-/* "Play it in your browser" link: a .nav-cta inside a paragraph, on the home
-   and rules pages. The game itself is styled in /play/play.css. */
+/* "Play it in your browser" link: a .nav-cta inside a paragraph, on a rules
+   page. The game itself is styled in /play/play.css. */
 .play-now { margin: 20px 0 4px; }
 .play-now .nav-cta { display: inline-block; font-size: 13px; padding: 11px 20px; }
 .play-now span { display: inline-block; margin-left: 10px; color: var(--muted); font-size: 14px; }
-.hero .play-now { margin-top: 22px; }
-.hero .play-now span { display: block; margin: 8px 0 0; }
 
 /* ============================================ AMBIANCE & INTERACTION ======== */
 
