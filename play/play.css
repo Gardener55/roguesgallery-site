@@ -1,0 +1,183 @@
+/* =============================================================================
+   /play/ — games you can play in the browser (first: /play/scoundrel/).
+   Loaded after /styles.css and built only from its tokens: no colors or fonts
+   are defined here. New design values go in styles.css (WEBSITE_THEME.md).
+   The game markup is drawn by /play/<game>/game.js into the .playbox section
+   (not ".play": that class is the Google Play store badge in styles.css).
+   ============================================================================ */
+
+/* Page: the game sits near the top, so the rules-page padding is trimmed. */
+.doc.play-page { padding-top: 22px; }
+.play-page .rules-head { margin: 16px 0 6px; }
+.play-page .rules-head .game-icon { width: 56px; height: 56px; border-radius: 12px; }
+.play-page .rules-head h1 { font-size: clamp(26px, 6vw, 34px); }
+.play-page .credit { text-align: center; }
+.play-page .playbox + .lede { margin-top: 26px; }
+
+/* ------------------------------------------------------------ THE GAME BOX */
+.playbox {
+  max-width: 620px;
+  margin: 16px auto 0;
+  padding: 14px;
+  min-height: 470px; /* holds the space before the script draws, so the page does not jump */
+  background: linear-gradient(180deg, var(--panel), var(--bg-2));
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+}
+.playbox .play-loading { color: var(--muted); text-align: center; padding: 60px 0; }
+.playbox.is-ready .play-loading { display: none; }
+/* With scripts off, only the <noscript> message shows. */
+html:not(.js) .playbox > .play-loading { display: none; }
+
+.play-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+/* Easy / Hard */
+.seg { display: inline-flex; border: 1px solid var(--border-gold); border-radius: var(--radius-btn); overflow: hidden; }
+.seg-btn {
+  background: transparent; color: var(--muted); border: 0; cursor: pointer;
+  padding: 9px 20px; font-family: var(--font-body); font-size: 14px; font-weight: 600;
+}
+.seg-btn.is-on { background: var(--gold); color: var(--bg); }
+.seg-btn:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+
+/* Buttons */
+.btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 50px; padding: 10px 12px; cursor: pointer;
+  font-family: var(--font-display); font-size: 15px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: var(--track); line-height: 1.1;
+  border: 1px solid var(--border-gold); border-radius: var(--radius-btn);
+  background: transparent; color: var(--text);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn small { font-family: var(--font-body); font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0; opacity: 0.85; }
+.btn-gold { background: linear-gradient(180deg, var(--gold-2), var(--gold)); border-color: var(--gold); color: var(--bg); }
+.btn-danger { border-color: var(--danger); color: var(--danger); }
+.btn-small { min-height: 0; padding: 9px 14px; font-size: 12px; }
+.btn[disabled] { opacity: 0.35; cursor: not-allowed; }
+@media (hover: hover) {
+  .btn:not([disabled]):hover { transform: translateY(-1px); border-color: var(--gold); }
+  .btn-quiet:not([disabled]):hover { background: var(--gold-glow); }
+}
+
+/* "Start a new game?" */
+.confirm { margin-top: 10px; padding: 12px; text-align: center; background: var(--bg); border: 1px solid var(--border-gold); border-radius: var(--radius-card); }
+.playbox .confirm p { color: var(--text); }
+.confirm-btns { display: flex; gap: 8px; margin-top: 10px; }
+.confirm-btns .btn { flex: 1; }
+
+/* ------------------------------------------------------------------ STATS */
+.play-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.stat { min-width: 0; padding: 8px 9px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.stat b { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.stat-v { display: block; font-family: var(--font-display); font-size: 26px; font-weight: 600; line-height: 1.15; color: var(--text); }
+.stat-v i { font-style: normal; font-size: 14px; font-weight: 400; color: var(--muted); }
+.stat-v.is-held { color: var(--gold-2); }
+.stat-s { display: block; font-size: 11px; line-height: 1.25; color: var(--muted); }
+.bar { display: block; height: 4px; margin-top: 7px; border-radius: 2px; overflow: hidden; background: var(--border); }
+.bar span { display: block; height: 100%; background: var(--success); transition: width 0.3s var(--ease); }
+.stat.is-low .stat-v { color: var(--danger); }
+.stat.is-low .bar span { background: var(--danger); }
+.stat.is-hurt { animation: statHurt 0.5s var(--ease); }
+.stat.is-healed { animation: statHealed 0.5s var(--ease); }
+@keyframes statHurt { 0% { border-color: var(--danger); transform: translateX(-3px); } 40% { transform: translateX(3px); } 100% { transform: none; } }
+@keyframes statHealed { 0% { border-color: var(--success); } }
+
+/* ------------------------------------------------------------------ CARDS */
+.room { display: flex; justify-content: center; gap: 10px; margin: 4px 0 12px; }
+.room[data-count="0"] { display: none; }
+.pc {
+  position: relative; flex: 0 1 calc((100% - 30px) / 4); min-width: 0;
+  aspect-ratio: 5 / 7; padding: 0; overflow: hidden; cursor: pointer;
+  background: var(--card-face); color: var(--card-ink);
+  border: 2px solid transparent; border-radius: 10px;
+  font-family: var(--font-display);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.pc.is-red { color: var(--suit-red); }
+/* Rank alone at the top left, suit alone at the top right, both large. */
+.pc-rank { position: absolute; top: 5%; left: 9%; font-size: clamp(22px, 6.4vw, 38px); font-weight: 700; line-height: 1; }
+.pc-suit { position: absolute; top: 5%; right: 8%; font-size: clamp(20px, 5.8vw, 34px); line-height: 1; }
+.pc-pip { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); font-size: clamp(34px, 11vw, 66px); line-height: 1; }
+.pc-role {
+  position: absolute; left: 0; right: 0; bottom: 6%; text-align: center;
+  font-family: var(--font-body); font-size: clamp(9px, 2.5vw, 12px); font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--card-ink); opacity: 0.72;
+}
+.pc:focus-visible { outline: 3px solid var(--gold-2); outline-offset: 2px; }
+@media (hover: hover) {
+  .pc:not([disabled]):hover { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--gold-glow), 0 14px 30px rgba(0, 0, 0, 0.6); }
+}
+.pc.is-pending { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-glow), 0 14px 30px rgba(0, 0, 0, 0.6); }
+.pc[disabled] { cursor: default; }
+/* A taken card dims, but its stamp stays readable. */
+.pc.is-taken { background: color-mix(in srgb, var(--card-face) 42%, var(--bg)); box-shadow: none; }
+.pc.is-taken > :not(.pc-stamp) { opacity: 0.35; }
+.pc.is-stays { border-color: var(--gold); }
+.pc.is-fatal { border-color: var(--danger); }
+.pc-stamp {
+  position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) rotate(-10deg);
+  padding: 3px 7px; white-space: nowrap;
+  background: var(--bg); color: var(--gold-2); border: 1px solid var(--border-gold); border-radius: 4px;
+  font-family: var(--font-body); font-size: clamp(9px, 2.6vw, 12px); font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.pc.is-fatal .pc-stamp { color: var(--danger); border-color: var(--danger); }
+.pc.is-new { animation: cardDeal 0.38s var(--ease) both; }
+.pc.is-new:nth-child(2) { animation-delay: 0.05s; }
+.pc.is-new:nth-child(3) { animation-delay: 0.1s; }
+.pc.is-new:nth-child(4) { animation-delay: 0.15s; }
+@keyframes cardDeal { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+
+/* ------------------------------------------------- MESSAGE, FIGHT, ACTIONS */
+.play-msg { min-height: 104px; display: flex; flex-direction: column; justify-content: center; gap: 4px; text-align: center; padding: 0 4px; }
+.playbox .play-note { color: var(--gold-2); font-size: 15px; font-weight: 600; }
+.playbox .play-hint { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.choice { min-height: 104px; padding: 10px; background: var(--bg); border: 1px solid var(--border-gold); border-radius: var(--radius-card); }
+.playbox .choice-title { text-align: center; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+.choice-btns { display: flex; gap: 8px; }
+.choice-btns .btn { flex: 1; }
+.choice-btns .btn-quiet { flex: 0 0 auto; }
+.playbox .choice-why { margin-top: 8px; text-align: center; color: var(--muted); font-size: 13px; }
+.play-actions { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; margin-top: 12px; }
+
+/* ----------------------------------------------------------------- RESULT */
+.result {
+  margin-top: 4px; padding: 20px 16px; text-align: center;
+  border: 1px solid var(--border-gold); border-radius: 14px;
+  background: radial-gradient(500px 200px at 50% 0%, var(--gold-glow), transparent 70%), var(--bg);
+}
+.result.is-loss { border-color: var(--danger); background: var(--bg); }
+.playbox .result h2 { margin: 0; font-size: 26px; color: var(--gold-2); }
+.playbox .result.is-loss h2 { color: var(--danger); }
+.playbox .result p { margin-top: 8px; color: var(--text); }
+.result-btns { display: flex; gap: 10px; margin-top: 16px; }
+.result-btns .btn { flex: 1; }
+.playbox .result .result-note { color: var(--muted); font-size: 13px; }
+.playbox .result .result-app { margin-top: 14px; color: var(--muted); font-size: 14px; }
+.playbox .play-record { text-align: center; color: var(--muted); font-size: 13px; }
+.doc .playbox p + p { margin-top: 0; }
+.doc .playbox .play-record, .doc .playbox .result p + p { margin-top: 12px; }
+
+/* Narrow screens: the weapon's note wraps to two lines, so every box keeps
+   room for two and the cards below never move when a weapon is picked up. */
+@media (max-width: 560px) {
+  .stat-s { min-height: 2.5em; }
+}
+
+@media (max-width: 420px) {
+  .playbox { padding: 10px; }
+  .room { gap: 7px; }
+  .pc { flex-basis: calc((100% - 21px) / 4); border-radius: 8px; }
+  .stat { padding: 7px 7px; }
+  .stat-v { font-size: 22px; }
+  .btn { font-size: 13px; letter-spacing: 0.08em; padding: 10px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc.is-new, .stat.is-hurt, .stat.is-healed { animation: none; }
+  .pc.is-pending { transform: none; }
+}

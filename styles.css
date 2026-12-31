@@ -41,6 +41,13 @@
   --track: 0.12em;        /* heading tracking */
   --track-label: 0.26em;  /* kicker/label tracking */
 
+  /* Playing cards and game states — the browser games under /play/ (play/play.css) */
+  --card-face: #f6f1e3;  /* card paper */
+  --card-ink:  #17171a;  /* black suits and card text */
+  --suit-red:  #c0392b;  /* hearts and diamonds, on card paper */
+  --danger:    #e74c3c;  /* damage, defeat (the app's danger red) */
+  --success:   #2ecc71;  /* health (the app's success green) */
+
   /* Angular, hypercar-minimal geometry */
   --radius-card: 10px;
   --radius-btn: 2px;
@@ -364,6 +371,14 @@ a.brand { text-decoration: none; }
 .section h2.group-title { font-size: clamp(20px, 2.6vw, 26px); text-align: left; margin-top: 56px; }
 .section h2.group-title::after { margin: 12px 0 0; width: 48px; }
 .group-title + .games-grid { margin-top: 22px; }
+
+/* "Play it in your browser" link: a .nav-cta inside a paragraph, on the home
+   and rules pages. The game itself is styled in /play/play.css. */
+.play-now { margin: 20px 0 4px; }
+.play-now .nav-cta { display: inline-block; font-size: 13px; padding: 11px 20px; }
+.play-now span { display: inline-block; margin-left: 10px; color: var(--muted); font-size: 14px; }
+.hero .play-now { margin-top: 22px; }
+.hero .play-now span { display: block; margin: 8px 0 0; }
 
 /* ============================================ AMBIANCE & INTERACTION ======== */
 

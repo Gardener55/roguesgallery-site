@@ -43,6 +43,8 @@ A fusion of two design systems (from getdesign.md):
 | `--font-display` | Oswald | Headings, buttons, labels — always UPPERCASE + tracked |
 | `--font-body` | system sans | Paragraphs, descriptions (normal case) |
 | `--radius-card` / `--radius-btn` | `10px` / `2px` | Angular, hypercar-minimal geometry |
+| `--card-face` / `--card-ink` / `--suit-red` | `#f6f1e3` / `#17171a` / `#c0392b` | Playing cards in the browser games (`/play/`) |
+| `--danger` / `--success` | `#e74c3c` / `#2ecc71` | Damage and health in the browser games (the app's own red and green) |
 
 > Some class names carry meaning the markup depends on — keep them: per-game tile
 > color is passed inline as `style="--c:#hex"`, and `support.html` references
@@ -114,6 +116,8 @@ without a reason — restraint is what keeps it looking professional.
 | `privacy.html`, `support.html` | Doc pages — use the `.doc` styles. |
 | `games/index.html` | Game Rules hub — every game as a `.game-card` tile linking to its rules page. |
 | `games/<slug>/index.html` | One How to Play page per game (`.doc.rules`): facts strip, then (when the game has one) its YouTube tutorial as an `a.video-link` (thumbnail in `assets/videos/<slug>.jpg`, opens on YouTube, plus a `VideoObject` in the JSON-LD), rules sections, a `.rules-cta` with store badges, FAQ (mirrored in FAQPage JSON-LD) and three related-game tiles. Rules come from the app's in-game How to Play text and must stay accurate to the app; when a game's rules change in the app, update its page. When a game is added, add a page, a hub tile, a homepage tile link, and a `sitemap.xml` entry. |
+| `play/<slug>/index.html` | A game you can play in the browser (first: `play/scoundrel/`). The page is a `.doc.rules.play-page`; the game is drawn into `<section class="playbox">` by `play/<slug>/game.js`. **`game.js` is built, not written here:** its source is in the app repo (`Scoundrel/web/scoundrel/`) so it plays by the app's own rules file. Rebuild with `node scripts/web/buildWebScoundrel.js` in the app repo, then commit the result here. Standalone: no account, nothing shared with the app; the run and the win/loss record live in the visitor's browser only. |
+| `play/play.css` | Styles for the browser games. Loaded after `styles.css` and built only from its tokens (no colors or fonts of its own). The game box is `.playbox`, never `.play`, which is the Google Play store badge. |
 | `assets/share-banner.png` | 1200×630 link-preview image (`og:image`, `summary_large_image`) for the homepage and rules pages. |
 | `WEBSITE_THEME.md` | This spec — the rules. |
 
